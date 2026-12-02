@@ -1,0 +1,215 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Velora | Car Rental Management</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="layout">
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="logo">V</div>
+            <div><h2>VELORA</h2><small>CAR RENTALS</small></div>
+        </div>
+
+        <p class="menu-title">MAIN MENU</p>
+        <button class="nav active" data-page="dashboard">▦ Dashboard</button>
+        <button class="nav" data-page="cars">▣ Manage Cars</button>
+        <button class="nav" data-page="rentals">▤ Rentals</button>
+        <button class="nav" data-page="history">◷ Rental History</button>
+
+        <div class="sidebar-bottom">
+            <p>CAR RENTAL MANAGEMENT</p>
+            <small>Administrator Panel</small>
+        </div>
+    </aside>
+
+    <main class="main">
+        <header class="topbar">
+            <div>
+                <p class="small-heading">CAR RENTAL MANAGEMENT</p>
+                <h1 id="page-title">Dashboard</h1>
+            </div>
+            <div class="admin">A <span>Administrator</span></div>
+        </header>
+
+        <!-- DASHBOARD -->
+        <section class="page active" id="dashboard">
+            <div class="hero">
+                <div>
+                    <p class="gold-text">WELCOME TO VELORA</p>
+                    <h2>Drive your business<br>forward.</h2>
+                    <p>Manage your fleet and rental operations in one place.</p>
+                    <button class="gold-button" data-open-page="cars">Explore fleet →</button>
+                </div>
+                <div class="hero-car">🚘</div>
+            </div>
+
+            <div class="section-title">
+                <div><p class="small-heading">OVERVIEW</p><h2>Fleet insights</h2></div>
+            </div>
+
+            <div class="stats">
+                <div class="stat-card">
+                    <span>Total Cars</span>
+                    <strong id="total-cars">0</strong>
+                    <small>Registered vehicles</small>
+                </div>
+                <div class="stat-card">
+                    <span>Available Cars</span>
+                    <strong id="available-cars">0</strong>
+                    <small>Ready for rental</small>
+                </div>
+                <div class="stat-card">
+                    <span>Rented Cars</span>
+                    <strong id="rented-cars">0</strong>
+                    <small>Currently on rent</small>
+                </div>
+                <div class="stat-card">
+                    <span>Total Rentals</span>
+                    <strong id="total-rentals">0</strong>
+                    <small>All rental records</small>
+                </div>
+            </div>
+
+            <div class="panel">
+                <div class="panel-heading">
+                    <h2>Recent rentals</h2>
+                    <button class="link-button" data-open-page="rentals">View all →</button>
+                </div>
+                <div class="table-scroll">
+                    <table>
+                        <thead>
+                            <tr><th>Customer</th><th>Vehicle</th><th>Date</th><th>Status</th></tr>
+                        </thead>
+                        <tbody id="recent-table"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- CARS -->
+        <section class="page" id="cars">
+            <div class="section-title">
+                <div><p class="small-heading">YOUR VEHICLES</p><h2>Manage your fleet</h2>
+                <p class="description">Add and manage vehicles in your rental business.</p></div>
+                <button class="gold-button" id="add-car-btn">+ Add a car</button>
+            </div>
+
+            <div class="toolbar">
+                <input type="search" id="car-search" placeholder="Search by car ID, brand or model...">
+                <select id="car-filter">
+                    <option value="all">All cars</option>
+                    <option value="Available">Available</option>
+                    <option value="Rented">Rented</option>
+                </select>
+            </div>
+
+            <div class="panel table-scroll">
+                <table>
+                    <thead>
+                        <tr><th>Car ID</th><th>Vehicle</th><th>Year</th><th>Daily Rate</th><th>Status</th><th>Actions</th></tr>
+                    </thead>
+                    <tbody id="cars-table"></tbody>
+                </table>
+                <p id="cars-empty" class="empty hidden">No cars found.</p>
+            </div>
+        </section>
+
+        <!-- RENTALS -->
+        <section class="page" id="rentals">
+            <div class="section-title">
+                <div><p class="small-heading">BOOKING DESK</p><h2>Rental management</h2>
+                <p class="description">Create rentals and process vehicle returns.</p></div>
+                <button class="gold-button" id="new-rental-btn">+ New rental</button>
+            </div>
+
+            <div class="toolbar">
+                <input type="search" id="rental-search" placeholder="Search customer, car or rental ID...">
+                <select id="rental-filter">
+                    <option value="all">All rentals</option>
+                    <option value="Active">Active</option>
+                    <option value="Returned">Returned</option>
+                </select>
+            </div>
+
+            <div class="panel table-scroll">
+                <table>
+                    <thead>
+                        <tr><th>Rental ID</th><th>Customer</th><th>Vehicle</th><th>Date</th><th>Days</th><th>Total</th><th>Status</th></tr>
+                    </thead>
+                    <tbody id="rentals-table"></tbody>
+                </table>
+                <p id="rentals-empty" class="empty hidden">No rental records found.</p>
+            </div>
+        </section>
+
+        <!-- HISTORY -->
+        <section class="page" id="history">
+            <div class="section-title">
+                <div><p class="small-heading">RECORDS</p><h2>Rental history</h2>
+                <p class="description">Review all previous and current rental records.</p></div>
+            </div>
+            <div class="panel table-scroll">
+                <table>
+                    <thead>
+                        <tr><th>Rental ID</th><th>Customer</th><th>Vehicle</th><th>Date</th><th>Days</th><th>Total</th><th>Status</th></tr>
+                    </thead>
+                    <tbody id="history-table"></tbody>
+                </table>
+                <p id="history-empty" class="empty hidden">No rental history yet.</p>
+            </div>
+        </section>
+
+        <footer>VELORA · CAR RENTAL MANAGEMENT SYSTEM</footer>
+    </main>
+</div>
+
+<!-- ADD / EDIT CAR FORM -->
+<div class="modal hidden" id="car-modal">
+    <form class="modal-box" id="car-form">
+        <button type="button" class="close" data-close="car-modal">×</button>
+        <p class="small-heading">VEHICLE DETAILS</p>
+        <h2 id="car-form-title">Add a car</h2>
+        <input type="hidden" id="edit-id">
+
+        <label>Car ID<input id="car-id" required placeholder="C101"></label>
+        <label>Brand<input id="car-brand" required placeholder="Toyota"></label>
+        <label>Model<input id="car-model" required placeholder="Corolla"></label>
+        <label>Year<input id="car-year" type="number" min="1980" max="2035" required></label>
+        <label>Daily rental rate (Rs.)<input id="car-rate" type="number" min="1" required></label>
+
+        <p class="error" id="car-error"></p>
+        <button class="gold-button full-button" type="submit">Save car</button>
+    </form>
+</div>
+
+<!-- NEW RENTAL FORM -->
+<div class="modal hidden" id="rental-modal">
+    <form class="modal-box" id="rental-form">
+        <button type="button" class="close" data-close="rental-modal">×</button>
+        <p class="small-heading">NEW BOOKING</p>
+        <h2>Create a rental</h2>
+
+        <label>Customer name<input id="customer-name" required></label>
+        <label>Select available car<select id="rental-car" required></select></label>
+        <label>Rental date<input id="rental-date" type="date" required></label>
+        <label>Number of days<input id="rental-days" type="number" min="1" value="1" required></label>
+
+        <div class="price-preview">
+            <span>Estimated total</span>
+            <strong id="rental-total">Rs. 0</strong>
+        </div>
+        <p class="error" id="rental-error"></p>
+        <button class="gold-button full-button" type="submit">Confirm rental</button>
+    </form>
+</div>
+
+<div id="toast" class="toast"></div>
+<script src="script.js"></script>
+</body>
+</html>
